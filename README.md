@@ -11,12 +11,11 @@ const SITE = {
   simi: "",       // t.d. "555 1234"
   netfang: "",    // t.d. "piss@piss.is"
   svaedi: "",     // t.d. "Höfuðborgarsvæðið"
-  opid: "",       // t.d. "Virka daga 8–17"
   kennitala: ""   // t.d. "000000-0000"
 };
 ```
 
-Auðir reitir sýna sviga-texta á síðunni, t.d. `[SÍMANÚMER]`.
+Auðir reitir sýna sviga-texta á síðunni, t.d. `[SÍMANÚMER]`. Kennitalan er undantekning: hún birtist ekki í fætinum fyrr en hún er fyllt út.
 
 ## Annað sem þarf að yfirfara
 
