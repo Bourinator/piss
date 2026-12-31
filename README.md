@@ -1,0 +1,29 @@
+# PISS – Pípulagnir í stóru og smáu
+
+Vefsíða fyrirtækisins. Ein síða (`index.html`), engin uppsetning eða byggingarskref. Hýst með GitHub Pages.
+
+## Fylla út upplýsingar
+
+Neðst í `index.html` er `SITE`-hluturinn. Fyllið út reitina þar og textinn uppfærist alls staðar á síðunni, líka „Hringja"-hnapparnir:
+
+```js
+const SITE = {
+  simi: "",       // t.d. "555 1234"
+  netfang: "",    // t.d. "piss@piss.is"
+  svaedi: "",     // t.d. "Höfuðborgarsvæðið"
+  opid: "",       // t.d. "Virka daga 8–17"
+  kennitala: ""   // t.d. "000000-0000"
+};
+```
+
+Auðir reitir sýna sviga-texta á síðunni, t.d. `[SÍMANÚMER]`.
+
+## Annað sem þarf að yfirfara
+
+- **Starfsmenn:** myndir og nöfn eru í kaflanum „Starfsmenn" í `index.html`, myndirnar í `assets/`.
+- **Þjónusta:** listinn er almennur píparalisti. Takið út það sem fyrirtækið sinnir ekki.
+- **Lógó:** `assets/logo.png` er klippt úr myndinni sem var send. Skiptið henni út fyrir frumskrána ef hún er til.
+
+## Eigið lén
+
+Til að nota eigið lén (t.d. `piss.is`): Settings → Pages → Custom domain, og vísa léninu á GitHub Pages hjá lénaskráningaraðilanum.
