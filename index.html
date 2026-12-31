@@ -52,10 +52,11 @@ section { scroll-margin-top: 84px; }
 .site-header { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
 .brand img { height: 38px; width: auto; }
-.nav { display: flex; align-items: center; gap: 28px; }
+.nav { display: flex; align-items: center; gap: 22px; }
 .nav a.link { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 0; }
 .nav a.link:hover { color: var(--copper-dark); }
-@media (max-width: 760px) { .nav a.link { display: none; } .site-header .btn { padding: 10px 16px; font-size: 15px; } }
+@media (max-width: 960px) { .nav a.link { display: none; } }
+@media (max-width: 760px) { .site-header .btn { padding: 10px 16px; font-size: 15px; } }
 
 /* Forsíða */
 .hero { background: var(--navy); color: var(--white); overflow: hidden; }
@@ -89,6 +90,25 @@ section { scroll-margin-top: 84px; }
 .steps h3 { margin-top: 12px; font-size: 20px; font-weight: 700; }
 .steps p { margin-top: 8px; color: var(--muted); }
 @media (max-width: 760px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+.prices { margin: 40px 0 0; padding: 0; list-style: none; background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.prices li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: start; padding: 24px 26px; border-top: 1px solid var(--line); }
+.prices li:first-child { border-top: 0; }
+.prices h3 { font-size: 20px; font-weight: 700; }
+.prices p { margin-top: 6px; color: var(--muted); font-size: 16px; max-width: 38em; }
+.prices .amount { text-align: right; white-space: nowrap; }
+.prices .amount strong { display: block; font-weight: 900; font-size: 26px; line-height: 1.15; color: var(--navy); }
+.prices .amount .sub { display: block; margin-top: 4px; color: var(--muted); font-size: 15px; font-weight: 700; }
+@media (max-width: 640px) { .prices li { grid-template-columns: minmax(0, 1fr); } .prices .amount { text-align: left; } }
+
+.example { margin-top: 20px; background: var(--navy); color: var(--white); border-radius: 14px; padding: 26px; }
+.example h3 { font-size: 20px; font-weight: 700; }
+.example dl { margin: 16px 0 0; max-width: 460px; }
+.example dl div { display: flex; justify-content: space-between; gap: 24px; padding: 8px 0; color: #DCE4EC; }
+.example dd { margin: 0; white-space: nowrap; font-weight: 700; }
+.example dl div.sum { margin-top: 6px; padding-top: 14px; border-top: 2px solid var(--copper); color: var(--white); font-weight: 700; font-size: 18px; }
+.example p { margin-top: 14px; color: #C9D4DE; font-size: 15px; }
+.fineprint { margin-top: 20px; color: var(--muted); font-size: 15px; }
 
 .band { background: var(--copper-dark); color: var(--white); padding: 64px 0; }
 .band .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
@@ -136,6 +156,7 @@ section { scroll-margin-top: 84px; }
     <nav class="nav" aria-label="Aðalvalmynd">
       <a class="link" href="#thjonusta">Þjónusta</a>
       <a class="link" href="#ferlid">Ferlið</a>
+      <a class="link" href="#verdskra">Verðskrá</a>
       <a class="link" href="#um">Um okkur</a>
       <a class="link" href="#starfsmenn">Starfsmenn</a>
       <a class="link" href="#samband">Hafa samband</a>
@@ -231,6 +252,75 @@ section { scroll-margin-top: 84px; }
   </div>
 </section>
 
+<section class="block tint" id="verdskra">
+  <div class="wrap">
+    <h2>Verðskrá</h2>
+    <p class="intro">Hér sérðu hvað tíminn kostar og hvað bætist við, áður en þú hringir.</p>
+    <ul class="prices">
+      <li>
+        <div>
+          <h3>Tímagjald</h3>
+          <p>Vinna pípara á staðnum, í dagvinnu á virkum dögum.</p>
+        </div>
+        <div class="amount">
+          <strong><span data-v="tima">11.000</span> kr./klst.</strong>
+          <span class="sub">án vsk. · <span data-v="tima-vsk">13.640</span> kr. með vsk.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Verkfæragjald</h3>
+          <p>Leggst ofan á vinnuna. Það stendur undir sérhæfðum verkfærum og tækjum, viðhaldi þeirra og endurnýjun, svo þú borgar ekki sérstaklega fyrir hvert tæki sem við tökum upp úr bílnum.</p>
+        </div>
+        <div class="amount">
+          <strong><span data-v="vf">10</span>%</strong>
+          <span class="sub">af vinnu</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Akstur</h3>
+          <p>Fast gjald fyrir hverja ferð innan höfuðborgarsvæðisins. Akstur utan þess er eftir samkomulagi.</p>
+        </div>
+        <div class="amount">
+          <strong><span data-v="akstur">5.000</span> kr.</strong>
+          <span class="sub">án vsk. · <span data-v="akstur-vsk">6.200</span> kr. með vsk.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Efni</h3>
+          <p>Rör, tengi, tæki og annað efni er ekki innifalið í tímagjaldinu og kemur sérstaklega fram á reikningi.</p>
+        </div>
+        <div class="amount">
+          <strong>Eftir verki</strong>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Stærri verk</h3>
+          <p>Við gerum tilboð í stærri verk áður en hafist er handa, svo verðið liggi fyrir frá byrjun.</p>
+        </div>
+        <div class="amount">
+          <strong>Tilboð</strong>
+        </div>
+      </li>
+    </ul>
+    <div class="example">
+      <h3>Dæmi: tveggja tíma verk á höfuðborgarsvæðinu</h3>
+      <dl>
+        <div><dt>Vinna, 2 klst.</dt><dd><span data-v="d-vinna">22.000</span> kr.</dd></div>
+        <div><dt>Verkfæragjald, <span data-v="vf">10</span>%</dt><dd><span data-v="d-vf">2.200</span> kr.</dd></div>
+        <div><dt>Akstur</dt><dd><span data-v="akstur">5.000</span> kr.</dd></div>
+        <div class="sum"><dt>Samtals án vsk.</dt><dd><span data-v="d-alls">29.200</span> kr.</dd></div>
+        <div><dt>Samtals með vsk.</dt><dd><span data-v="d-alls-vsk">36.208</span> kr.</dd></div>
+      </dl>
+      <p>Efni bætist við eftir því hvað verkið þarf.</p>
+    </div>
+    <p class="fineprint">Verð eru án virðisaukaskatts nema annað sé tekið fram. Virðisaukaskattur er <span data-v="vsk">24</span>%.</p>
+  </div>
+</section>
+
 <section class="band" aria-label="Hringdu í fagmann">
   <div class="wrap">
     <div>
@@ -321,7 +411,14 @@ const SITE = {
   simi: "775 1766",  // t.d. "555 1234"
   netfang: "magnusorri77@gmail.com",  // t.d. "piss@piss.is"
   svaedi: "Höfuðborgarsvæðið og nágrenni",  // t.d. "Höfuðborgarsvæðið"
-  kennitala: ""      // t.d. "000000-0000"
+  kennitala: "",     // t.d. "000000-0000"
+  /* Verðskrá: upphæðir í krónum án vsk. Síðan reiknar sjálf verð með vsk. og dæmið. */
+  verd: {
+    timagjald: 11000,     // kr. á klst.
+    verkfaeragjald: 10,   // % ofan á vinnu
+    akstur: 5000,         // kr. á ferð innan höfuðborgarsvæðisins
+    vsk: 24               // %
+  }
 };
 
 function setText(selector, value) {
@@ -335,6 +432,31 @@ setText("[data-kt]", SITE.kennitala);
 if (SITE.kennitala) {
   document.querySelectorAll("[data-kt-hluti]").forEach(function (el) { el.hidden = false; });
 }
+(function () {
+  var v = SITE.verd;
+  if (!v) return;
+  function kr(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function medVsk(n) { return n * (1 + v.vsk / 100); }
+  var vinna = 2 * v.timagjald;
+  var vf = vinna * v.verkfaeragjald / 100;
+  var alls = vinna + vf + v.akstur;
+  var gildi = {
+    "tima": kr(v.timagjald),
+    "tima-vsk": kr(medVsk(v.timagjald)),
+    "vf": String(v.verkfaeragjald),
+    "akstur": kr(v.akstur),
+    "akstur-vsk": kr(medVsk(v.akstur)),
+    "vsk": String(v.vsk),
+    "d-vinna": kr(vinna),
+    "d-vf": kr(vf),
+    "d-alls": kr(alls),
+    "d-alls-vsk": kr(medVsk(alls))
+  };
+  document.querySelectorAll("[data-v]").forEach(function (el) {
+    var g = gildi[el.getAttribute("data-v")];
+    if (g !== undefined) el.textContent = g;
+  });
+})();
 if (SITE.simi) {
   var digits = SITE.simi.replace(/\D/g, "");
   var tel = "tel:+" + (digits.length > 7 && digits.indexOf("354") === 0 ? digits : "354" + digits);

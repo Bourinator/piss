@@ -17,6 +17,21 @@ const SITE = {
 
 Auðir reitir sýna sviga-texta á síðunni, t.d. `[SÍMANÚMER]`. Kennitalan er undantekning: hún birtist ekki í fætinum fyrr en hún er fyllt út.
 
+## Verðskrá
+
+Verðin eru í `SITE.verd` á sama stað, í krónum án vsk.:
+
+```js
+verd: {
+  timagjald: 11000,     // kr. á klst.
+  verkfaeragjald: 10,   // % ofan á vinnu
+  akstur: 5000,         // kr. á ferð innan höfuðborgarsvæðisins
+  vsk: 24               // %
+}
+```
+
+Síðan reiknar sjálf verð með vsk. og dæmið í kaflanum „Verðskrá". Textarnir við hvern lið eru í HTML-inu í sama kafla.
+
 ## Annað sem þarf að yfirfara
 
 - **Starfsmenn:** myndir og nöfn eru í kaflanum „Starfsmenn" í `index.html`, myndirnar í `assets/`.
